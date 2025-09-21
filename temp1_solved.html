@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sec C + Cot A Solver</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Calibri, sans-serif;
+    }
+    body {
+      background: #f6f8fb;
+      padding: 20px;
+      color: #333;
+      font-size: 27px;
+      font-weight: bold;
+    }
+    .container {
+        
+      display: flex;
+      justify-content: center;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      gap: 80px;
+    }
+
+    .triangle-diagram {
+      position: relative;
+      width: 240px;
+      height: 140px;
+      margin: 40px auto;
+    }
+
+    .side.ab {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 4px;
+      height: 140px;
+      background: black;
+    }
+    .side.bc {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 240px;
+      height: 4px;
+      background: black;
+    }
+    .side.ac {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 280px;
+      height: 4px;
+      background: black;
+      transform-origin: top left;
+    }
+
+    .label {
+      position: absolute;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .point-a { top: -30px; left: -20px; }
+    .point-b { bottom: -30px; left: -20px; }
+    .point-c { bottom: -30px; right: -20px; }
+
+    .dimension {
+      position: absolute;
+      font-size: 22px;
+      color: #555;
+    }
+    .ab-label { top: 50%; left: -60px; transform: translateY(-50%); }
+    .bc-label { bottom: -30px; left: 50%; transform: translateX(-50%); }
+    .ac-label { top: 40px; left: 100px; transform: rotate(-30deg); }
+
+    .calculation-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      
+    }
+    .formula-table {
+      background: #e9f5ff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      
+    }
+    .fraction-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .fraction {
+      display: inline-flex;
+      flex-direction: column;
+      text-align: center;
+    }
+    .linel-by{
+        height: 2px;
+        background-color: black;
+    }
+
+    .final-answer {
+      background: #222;
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .formulaBoxUltimate{
+        display: flex;
+    flex-direction: column;
+    width: 299px;
+    }
+    .svg-container {
+  position: relative;
+  width: 240px;
+  height: 140px;
+  margin: 40px auto;
+}
+
+.side-ab-line, .side-bc-line, .side-ac-line {
+  stroke: black;
+  stroke-width: 4;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="calculation-steps">
+        <div class="triangle-diagram">
+            <svg class="side-ab-line" width="4" height="140" style="position: absolute; left: 0; bottom: 0;">
+                <line x1="2" y1="0" x2="2" y2="140" />
+              </svg>
+              <svg class="side-bc-line" width="240" height="4" style="position: absolute; left: 0; bottom: 0;">
+                <line x1="0" y1="2" x2="240" y2="2" />
+              </svg>
+              <svg class="side-ac-line" width="240" height="140">
+  <polygon points="0,140 0,0 240,140" fill="rgba(173, 216, 230, 0.2)" />
+  <line x1="0" y1="0" x2="240" y2="140" stroke="black" stroke-width="4" />
+</svg>
+
+        <div class="label point-a">A</div>
+        <div class="label point-b">B</div>
+        <div class="label point-c">C</div>
+        <div class="dimension ab-label">7 cm</div>
+        <div class="dimension bc-label">24 cm</div>
+        <div class="dimension ac-label">25 cm</div>
+      </div>
+      <div class="formulaBoxUltimate" >
+      <div class="formula-table" style="border-radius: 10px 10px 0px 0px;">
+        <div class="fraction-container">
+          Sec <span style="background:#b3d8f1; color:black; padding:4px 8px; border-radius:6px;">C</span> =
+          <div class="fraction">
+            <div>Hypotenuse</div>
+            <div class="linel-by"></div>
+            <div>Base</div>
+          </div>
+        </div>
+        </div>
+        <div class="formula-table" style="background: #a9def9; border-radius: 0px 0px 10px 10px;">
+        <div class="fraction-container">
+            <div style="padding:4px 8px; border-radius:6px; opacity: 0;">C</div>
+          <div class="fraction">
+            <div style="background:#e4c1f9; color:black; padding:4px 8px; border-radius:6px;">AC</div>
+            <div class="linel-by"></div>
+            <div style="background:#e4c1f9; color:black; padding:4px 8px; border-radius:6px;">BC</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="calculation-steps">
+        <div class="formulaBoxUltimate" >
+      <div class="formula-table" style="border-radius: 10px 10px 0px 0px;">
+        <div class="fraction-container">
+          Cot <span style="background:#b3d8f1; color:black; padding:4px 8px; border-radius:6px;">A</span> =
+          <div class="fraction">
+            <div>Base</div>
+            <div class="linel-by"></div>
+            <div>Perpendicular</div>
+          </div>
+        </div>
+      </div>
+      <div class="formula-table" style="background: #a9def9; border-radius: 0px 0px 10px 10px;">
+        <div class="fraction-container">
+            <div style="padding:4px 8px; border-radius:6px; opacity: 0;">A</div>
+          <div class="fraction">
+            <div style="background:#e4c1f9; color:black; padding:4px 8px; border-radius:6px;">AB</div>
+            <div class="linel-by"></div>
+            <div style="background:#e4c1f9; color:black; padding:4px 8px; border-radius:6px;">BC</div>
+          </div>
+        </div>
+      </div>
+    </div>
+      <div class="formula-table" style="background: #fcf6bd;">
+        Sec C + Cot A =
+        <div class="fraction-container">
+          <div class="fraction">
+            <div style="background:#ff99c8; color:black; padding:4px 8px; border-radius:6px;">25</div>
+            <div class="linel-by"></div>
+            <div style="background:#ff99c8; color:black; padding:4px 8px; border-radius:6px;">24</div>
+          </div>
+          <div>+</div>
+          <div class="fraction">
+            <div style="background:#fcf6bd; color:black; padding:4px 8px; border-radius:6px;">7</div>
+            <div class="linel-by"></div>
+            <div style="background:#fcf6bd; color:black; padding:4px 8px; border-radius:6px;">24</div>
+          </div>
+        </div>
+      </div>
+      <div class="final-answer" style="background: #d0f4de">
+        =
+        <div class="fraction-container" style="display: inline-flex; margin-left:10px">
+          <div class="fraction">
+            <div style="background:#d0f4de; color:black; padding:4px 8px; border-radius:6px;">32</div>
+            <div class="linel-by"></div>
+            <div style="background:#d0f4de; color:black; padding:4px 8px; border-radius:6px;">24</div>
+          </div>
+        </div>
+      </div>
+      <div class="final-answer">
+        Sec C + Cot A =
+        <div class="fraction-container" style="display: inline-flex; margin-left:10px">
+          <div class="fraction">
+            <div style="background:#ffffff; color:black; padding:4px 8px; border-radius:6px;">4</div>
+            <div class="linel-by" style="background:white"></div>
+            <div style="background:#ffffff; color:black; padding:4px 8px; border-radius:6px;">3</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
